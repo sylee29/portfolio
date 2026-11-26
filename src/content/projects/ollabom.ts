@@ -4,8 +4,12 @@ import { ollabomShots as s } from "../images";
 const alt = {
   ob13: "올라봄 시작 화면: 오늘은 어떤 산을 만날까요, 카카오로 시작하기와 Apple로 시작하기 버튼",
   ob04: "올라봄 코스 탐색 탭: 산 이름·코스·지역 검색, 가까운 산 코스 카드 목록",
-  ob05: "올라봄 코스 상세: 북한산성 입구에서 백운대, 거리 3.7km, 예상 시간 2시간 20분, 누적 상승 765m, 정상 836m",
-  ob01: "올라봄 지도 탭: 가장 가까운 인증 대상 봉우리 북한산 직선 91m, 자유 기록 시작 버튼",
+  obStoreCourses:
+    "올라봄 App Store 스크린샷 '한라산 코스를 비교하세요': 한라산 제주 제주시 1947m, 정상 인증 가능 1봉, 코스 5개를 거리순으로 정렬한 목록(영실·어리목·돈내코·관음사·성판악탐방로, 각 출발·도착 지점과 편도 거리·예상 시간)",
+  obStoreDetail:
+    "올라봄 App Store 스크린샷 '거리와 예상 시간을 확인하세요': 성판악탐방로 코스 상세, 출발에서 백록담까지 지도 경로, 편도 거리 9.4km, 예상 시간 4시간 20분, 산불 조심 기간 안내, 이 코스로 가기 버튼",
+  obStoreMap:
+    "올라봄 App Store 스크린샷 '지도에서 등산로를 확인하세요': 지도 탭에서 성판악탐방로 경로를 표시하고, 하단 시트에 GPS ±7m, 편도 9.4km, 예상 4시간 20분, 등산 시작 버튼",
   ob02: "올라봄 기록 중 화면: 북한산 지도 위에 기록 중 00:00:03, GPS ±12m, 정상 인증 촬영 버튼",
   ob03: "올라봄 기록 일시정지 화면: 일시정지 00:00:00, 재개와 종료 버튼",
   ob09: "올라봄 인증 저장됨 화면: 북한산 836m, 이 폰에 저장됨, 정상 사진과 기록으로 돌아가기 버튼",
@@ -25,16 +29,16 @@ export const ollabom: Project = {
   period: "2026.07 —",
   kind: "개인 프로젝트",
   badges: [
-    { text: "출시 준비 중", tone: "accent", pulse: true },
+    { text: "TestFlight 내부 테스트 중", tone: "accent", pulse: true },
     { text: "대표 작업", tone: "wine" },
   ],
-  description: "리뷰 19,602건으로 문제를 세 차례 고쳐 쓰고, 정상 인증·기록 하나로 범위를 좁혀 iOS 출시 직전까지 직접 만든 등산 앱",
-  descriptionSrc: "OB/docs/0004:5-6 · OB/docs/0005:1",
+  description: "리뷰 19,602건으로 문제를 세 차례 고쳐 쓰고, 정상 인증·기록 하나로 범위를 좁혀 TestFlight 내부 테스트까지 직접 만든 등산 앱",
+  descriptionSrc: "OB/docs/0004:5-6 · OB/docs/0005:1 · OB/README:4",
   links: [
     { kind: "off", label: "ollabom.com · 출시 후 연결", href: "https://ollabom.com" },
     { kind: "note", label: "비공개 저장소 · 면접 시 코드 공유" },
   ],
-  chips: ["리서치", "지표 설계", "범위 결정", "Expo", "Supabase", "PostGIS", "Mixpanel"],
+  chips: ["리서치", "지표 설계", "범위 결정", "Expo", "Supabase", "PostGIS", "공공데이터 · OSM"],
   featured: true,
   media: {
     card: {
@@ -42,17 +46,18 @@ export const ollabom: Project = {
       shots: [
         { image: s.ob02, alt: alt.ob02 },
         { image: s.ob09, alt: alt.ob09 },
-        { image: s.ob05, alt: alt.ob05 },
+        { image: s.obStoreDetail, alt: alt.obStoreDetail },
       ],
       backdrop: s.ob02,
-      tag: "iOS 시뮬레이터 캡처",
+      tag: "iOS 앱 화면 캡처",
     },
     /* user-flow order: login → explore → record → certify → review */
     gallery: [
       { kind: "image", image: s.ob13, cap: "로그인", alt: alt.ob13 },
       { kind: "image", image: s.ob04, cap: "코스 탐색", alt: alt.ob04 },
-      { kind: "image", image: s.ob05, cap: "코스 상세", alt: alt.ob05 },
-      { kind: "image", image: s.ob01, cap: "지도 · 기록 대기", alt: alt.ob01 },
+      { kind: "image", image: s.obStoreCourses, cap: "산별 코스 비교", alt: alt.obStoreCourses },
+      { kind: "image", image: s.obStoreDetail, cap: "코스 상세", alt: alt.obStoreDetail },
+      { kind: "image", image: s.obStoreMap, cap: "지도 · 코스 선택", alt: alt.obStoreMap },
       { kind: "image", image: s.ob02, cap: "기록 중", alt: alt.ob02 },
       { kind: "image", image: s.ob03, cap: "일시정지", alt: alt.ob03 },
       { kind: "image", image: s.ob09, cap: "정상 인증 결과", alt: alt.ob09 },
@@ -62,7 +67,7 @@ export const ollabom: Project = {
       { kind: "image", image: s.ob12, cap: "내 기록", alt: alt.ob12 },
       { kind: "image", image: s.ob11, cap: "마이", alt: alt.ob11 },
     ],
-    note: "iOS 시뮬레이터 개발 빌드 캡처 (2026-10-13, fixture 데이터)",
+    note: "산별 코스 비교·코스 상세·지도 코스 선택 3장은 App Store 제출용 스크린샷 (2026-11-25 준비, iPhone 실기기 화면에 스토어 문구 합성) · 나머지는 iOS 시뮬레이터 개발 빌드 캡처 (2026-10-13, fixture 데이터)로 11월 화면 정비·전국 코스 확장 이전 화면",
   },
   sections: [
     {
@@ -72,7 +77,7 @@ export const ollabom: Project = {
           type: "paragraph",
           variant: "intro",
           text: "트랭글 유료화로 갈 곳을 잃은 등산객에게 기록·정상 인증·공유를 무료로 주고, 운영자가 여는 동행 모임으로 사람을 남기는 앱.",
-          src: "OB/README:3, 31",
+          src: "OB/README:3, 33",
         },
         { type: "paragraph", variant: "role", text: "역할 — 문제 정의 · 조사 · 설계 · 구현 · 검증 (1인)" },
       ],
@@ -88,7 +93,7 @@ export const ollabom: Project = {
             { text: "2024-07 개편 이후 1~2★ 1,145건의 불만 1·2위는 유료화·구독 반발 26.0%, 업데이트 퇴화·기능 삭제 23.7%.", src: "OB/docs/0002:60, 64-65" },
             { text: "유저가 트랭글을 쓴 이유(4~5★ 6,942건)의 핵심은 배지·레벨 게임화와 기록 누적. 그 둘을 유료화로 잠근 것이 붕괴의 직접 원인.", src: "OB/docs/0002:122, 136" },
             { text: "이주 캐스케이드: 트랭글 → 램블러 → 더트레일.", src: "OB/docs/0003:167" },
-            { text: "타깃 규모: 최근 24개월 1~2★ 815건 중 452건이 유료화·탈퇴·갈아탐.", src: "OB/README:31" },
+            { text: "타깃 규모: 최근 24개월 1~2★ 815건 중 452건이 유료화·탈퇴·갈아탐.", src: "OB/README:33" },
           ],
         },
         { type: "quote", text: '"불만의 1·2위는 기술이 아니라 신뢰다 — ①있던 기능을 없앤 개편 ②쌓아둔 내 기록을 인질로 잡은 과금."', src: "OB/docs/0002:13" },
@@ -146,7 +151,7 @@ export const ollabom: Project = {
     {
       label: "결정 — 만든 것 / 안 만든 것",
       blocks: [
-        { type: "subLabel", text: "판단 기준 — 표면별 둘", src: "OB/README:37-40" },
+        { type: "subLabel", text: "판단 기준 — 표면별 둘", src: "OB/README:39-42" },
         {
           type: "table",
           widths: ["26%", "48%", "26%"],
@@ -156,7 +161,7 @@ export const ollabom: Project = {
             ["동행 탭", "이번 주말 실제로 만나 걷는 산행을 한 건 더 만드나?", "성사된 모임 수"],
           ],
         },
-        { type: "quote", text: '"둘 다 아니면 아무리 좋아 보여도 v2다."', src: "OB/README:40" },
+        { type: "quote", text: '"둘 다 아니면 아무리 좋아 보여도 v2다."', src: "OB/README:42" },
         { type: "subLabel", text: "v2로 미룬 것", src: "OB/docs/0005:83-86" },
         {
           type: "chips",
@@ -165,13 +170,18 @@ export const ollabom: Project = {
             { text: "월별·연별 통계" },
             { text: "앱 안 피드·게시판" },
             { text: "지도 레이어 다양화" },
-            { text: "표준 노선 ETL" },
             { text: "유저 개설권" },
             { text: "1:1 산행" },
             { text: "출발·하산 인증" },
             { text: "GPX 가져오기" },
             { text: "수요측 검증 (출시 후 광고)" },
           ],
+        },
+        { type: "subLabel", text: "v2에서 앞당긴 것 — 전국 산·코스", src: "OB/.dryforge/007/spec.md:7" },
+        {
+          type: "paragraph",
+          text: "코스 데이터(표준 노선 ETL)는 v2로 미뤘다가 2026-11에 앞당겼다. 코스가 없는 산도 찾을 수 있게 하고, 같은 산에서 들머리·경유 길·도착점이 다른 코스를 비교할 수 있게 한다. 자료가 없거나 검증에서 탈락한 항목은 지어내서 채우지 않는다.",
+          src: "OB/.dryforge/007/spec.md:7",
         },
         { type: "subLabel", text: "폐기한 것", src: "OB/docs/0001:99-101" },
         {
@@ -199,8 +209,11 @@ export const ollabom: Project = {
         {
           type: "bullets",
           items: [
-            { text: "표면별 지표 2개 — 기록·인증·공유 카드는 7일 리텐션, 동행 탭은 성사된 모임 수.", src: "OB/README:37-38" },
-            { text: "분석은 Mixpanel 하나로 두고 좌표·사진·이름·이메일은 전송하지 않는다." },
+            { text: "표면별 지표 2개 — 기록·인증·공유 카드는 7일 리텐션, 동행 탭은 성사된 모임 수.", src: "OB/README:39-40" },
+            {
+              text: "앱 사용 분석(Mixpanel)은 출시 전에 전부 걷어냈다(2026-11-02) — SDK·선택 동의·서버 분석 삭제 경로까지. 잃는 것도 적었다: 7일 리텐션을 외부 분석으로 재지 않으며, 필요하면 서버 데이터(로그인·기록·인증 시각)로 집계하는 방법을 따로 정한다.",
+              src: "OB/docs/0006:960-966",
+            },
             { text: "동행 가설은 미검증 상태로 출시하고 인스타 광고로 검증.", src: "OB/docs/0005:103" },
             { text: '콜드스타트 대비 — 밀도 확보 설계를 처음부터 넣기로. 모임이 얇으면 "앱을 안 연다"가 된다.', src: "OB/docs/0003:229-233" },
           ],
@@ -224,8 +237,7 @@ export const ollabom: Project = {
             { text: "expo-sqlite" },
             { text: "Supabase", sub: "Postgres + PostGIS, Auth, Storage, Edge Functions" },
             { text: "네이버 지도 SDK" },
-            { text: "Mixpanel" },
-            { text: "EAS / TestFlight" },
+            { text: "EAS Build / Update · TestFlight" },
           ],
         },
         {
@@ -234,17 +246,25 @@ export const ollabom: Project = {
             { text: "오프라인을 정상 경로로 설계 — 판정 시각은 촬영 시각, 좌표·반경은 판정 당시 snapshot으로 저장하고 하산 후 멱등 업로드" },
             { text: "반경 판정을 클라이언트 haversine + 서버 PostGIS `ST_DWithin`으로 이중 검사, 앱 카메라 즉석 촬영만 허용" },
             { text: "산행 규칙을 RN 의존 없는 순수 TS 패키지(`packages/hike-rules`)로 분리해 Node에서 테스트" },
+            {
+              text: "전국 카탈로그 — 산 8,751 · 코스 13,513(탐색 노출 산 8,695 · 코스 13,083). 선형은 OSM으로 만들고 이름·구간·거리는 공공데이터의 사실 정보만 쓴다. 이용 조건이 확인되지 않은 좌표선은 저장소·배포물에 넣지 않는다",
+              src: "OB/data/README.md:238 · OB/docs/0006:1389",
+            },
+            {
+              text: "실기기 피드백을 규칙으로 — 평지를 걷는데 상승이 24m 쌓이던 정지 드리프트를 이동 판정으로 잡고, 경과 시간을 운동·휴식으로 나누는 자동 휴식 감지를 넣었다",
+              src: "OB/.dryforge/003/spec.md:7 · OB/docs/0006:680, 1031",
+            },
           ],
         },
         {
           type: "numbers",
           items: [
-            { value: "79", label: "산행 규칙 테스트" },
-            { value: "152", label: "DB 테스트 (pgTAP)" },
-            { value: "280", label: "화면 테스트" },
+            { value: "176", label: "산행 규칙 테스트" },
+            { value: "147", label: "기록 엔진 테스트" },
+            { value: "63", label: "서버 migration (pgTAP 테스트 파일 38)" },
           ],
         },
-        { type: "paragraph", variant: "asof", text: "2026-09-13 기준" },
+        { type: "paragraph", variant: "asof", text: "2026-11-26 기준 · 테스트 수는 실행 결과, migration은 파일 수" },
       ],
     },
     {
@@ -253,7 +273,14 @@ export const ollabom: Project = {
         {
           type: "paragraph",
           variant: "todo",
-          text: "출시 전. 실기기 30분 화면 잠금 기록, 실계정 로그인·탈퇴, 4시간 실산행 검증은 아직이다. 출시 후 첫 지표는 7일 리텐션과 성사된 모임 수.",
+          text: "TestFlight 내부 테스트 중 — 1.0.0 (13)을 2026-11-25에 제출해 내부 배포했다. 운영 실계정 탈퇴 종단(10-20), 실기기 설치·로그인·탈퇴·재가입(11-04, build 10), 위치기반서비스사업 신고 수리(11-09)까지 확인했다.",
+          src: "OB/HANDOFF.md(로컬, 2026-11-25) · OB/docs/0007:27, 169 · OB/README:114",
+        },
+        {
+          type: "paragraph",
+          variant: "todo",
+          text: "아직인 것 — 실기기 30분 화면 잠금 기록, 4시간 실산행 검증, build 13 실기 설치·운영 로그인 확인, App Store 심사 제출. 동행 모임은 다음 회차이고, 출시 후 첫 지표는 7일 리텐션과 성사된 모임 수다.",
+          src: "OB/docs/0007:23-24, 176 · OB/README:54",
         },
       ],
     },

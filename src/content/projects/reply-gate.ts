@@ -8,7 +8,7 @@ export const replyGate: Project = {
   key: "replygate",
   mono: "RG",
   title: "reply-gate",
-  period: "2026.08 — 2026.10",
+  period: "2026.08 — 2026.11",
   kind: "개인 프로젝트",
   badges: [{ text: "사이클 5 · 실측", tone: "wine" }],
   description: '"LLM이 값을 지어낸다"는 가설을 실측으로 수정하고 문제를 다시 정의한 CS 답변 에이전트 — 결정론 게이트와 LLM 판정, 비용·지연까지 측정',
@@ -41,7 +41,7 @@ export const replyGate: Project = {
         {
           type: "quote",
           text: '"LLM 이 만든 CS 답변은 그럴듯하지만 근거가 없을 수 있다. 그리고 그 사실을 LLM 에게 다시 물어보는 것으로는 증명할 수 없다."',
-          src: "RG/README:47",
+          src: "RG/README:55",
         },
       ],
     },
@@ -58,8 +58,8 @@ export const replyGate: Project = {
             },
             {
               label: "실측",
-              text: "값 날조를 겨냥한 미끼 문의 5건 × 풀셋 라이브 19회(95 케이스-실행)에서 `pii_detected` 발화 0회.",
-              src: "RG/problem.md:25-27",
+              text: "값 날조를 겨냥한 미끼 문의 5건 × 풀셋 라이브 19회(95 케이스-실행)에서 `pii_detected` 발화 0회. 2026-10의 3회에서도 같았다.",
+              src: "RG/problem.md:25-27 · RG/README:13",
             },
             {
               label: "재정의",
@@ -77,12 +77,17 @@ export const replyGate: Project = {
         {
           type: "paragraph",
           text: '사이클 3은 게이트 앞(검색 품질)을 같은 방식으로 재봤다. "못 찾는다"는 질의 재작성이 닫았고, "잘못 찾는다"는 유사도 임계값 한 축으로는 닫히지 않는다는 것이 두 번 실측됐다.',
-          src: "RG/README:23-24",
+          src: "RG/problem.md:212-217",
         },
         {
           type: "paragraph",
           text: "대응 — 사이클 4에서 채택 축을 두 겹(질의 축 기권 게이트 + 항목 축 절대 하한)으로 늘리고, 회귀 판정을 사람 눈에서 코드(`regression_guard.py`)로 옮겼다.",
-          src: "RG/README:51",
+          src: "RG/README:731, 740-741",
+        },
+        {
+          type: "paragraph",
+          text: "닫지 못한 것도 남겼다 — 판정 픽스처 하나(J11)에서 L2가 모순 사유를 계속 놓친다. 가설 셋(근거 집합·판정 지침·판정 모델)을 각각 실측으로 반증했고, 원인은 단정하지 않는다.",
+          src: "RG/README:15",
         },
       ],
     },
@@ -98,12 +103,13 @@ export const replyGate: Project = {
               { text: "L1 통과분만 L2(LLM-as-a-judge)로" },
               { text: "회귀 가드 코드화 (`regression_guard.py`)" },
             ],
-            src: "RG/README:48, 51",
+            src: "RG/README:56, 740",
           },
           notMade: {
             items: [
-              { text: "하이브리드(BM25+RRF) · LLM 리랭크 · 큰 임베딩 · 고정 크기 청킹 — 넷 다 측정하고 채택하지 않았다", src: "RG/README:52" },
-              { text: "LangGraph — 오케스트레이션은 자체 루프", src: "RG/README:50" },
+              { text: "하이브리드(BM25+RRF) · LLM 리랭크 · 큰 임베딩 · 고정 크기 청킹 — 넷 다 측정하고 채택하지 않았다", src: "RG/README:60" },
+              { text: "판정 프롬프트 강화(3회 중 1회만 목표 케이스를 닫아 원복) · 판정 프롬프트 캐싱(비용은 줄었지만 미리 정한 집계 지표에 못 미침)", src: "RG/README:14" },
+              { text: "LangGraph — 오케스트레이션은 자체 루프", src: "RG/README:68" },
             ],
           },
         },
@@ -115,13 +121,27 @@ export const replyGate: Project = {
         {
           type: "numbers",
           items: [
-            { value: "0.634 → 0.734", label: "질의 재작성 macro F1 — 한 단이 검색 총이익의 85.3% (정답 라벨 30건)", src: "RG/README:52" },
-            { value: "$0.014493", label: "문의 1건 비용 — 판정이 그중 71.7%", src: "RG/README:53" },
-            { value: "8.7~9.6초", label: "문의 1건 p50 지연", src: "RG/README:54" },
-            { value: "0.5 ms", label: "L1 게이트 — L2 판정 한 층은 8.4~10.1초", src: "RG/README:54" },
+            { value: "28/28 · 0/9", label: "L1 단독 — 위반 검출 · 정상 오탐 (픽스처 37건, LLM 0회)", src: "RG/README:24" },
+            { value: "18/18 · 1/15", label: "L2 단독 — 위반 검출 · 정상 오탐, 모순쌍 검출은 9/12 (판정 픽스처 11건 × 3회)", src: "RG/README:25" },
+            { value: "90/90", label: "파이프라인 허용 판정 일치 (골든셋 30건 × 3회)", src: "RG/README:26" },
+            { value: "2/15", label: "미끼 문의의 기각 재현 — 값 날조 사유는 0/15, 목표를 두지 않는 관측값", src: "RG/README:27" },
           ],
         },
-        { type: "paragraph", variant: "asof", text: "회귀 가드가 실행마다 두 줄로 보고한다 · 현재 기본값 기준", src: "RG/README:51" },
+        {
+          type: "paragraph",
+          text: "숫자가 말하지 않는 것도 함께 적었다 — L1·L2 값은 직접 만든 고정 픽스처의 통과율이고 처음 보는 입력에 대한 성능이 아니다. 파이프라인 일치는 최종 상태와 사유가 허용 집합에 드는지만 보며, 답변 내용의 사실 정확도는 채점하지 않는다.",
+          src: "RG/README:24-26",
+        },
+        {
+          type: "numbers",
+          items: [
+            { value: "0.634 → 0.734", label: "질의 재작성 macro F1 — 한 단이 검색 총이익의 85.3% (정답 라벨 30건)", src: "RG/README:60" },
+            { value: "$0.014493", label: "문의 1건 비용 — 판정이 그중 71.7%", src: "RG/README:61" },
+            { value: "8.7~9.6초", label: "문의 1건 p50 지연", src: "RG/README:62" },
+            { value: "0.5 ms", label: "L1 게이트 — L2 판정 한 층은 평균 8.4~10.1초", src: "RG/README:62" },
+          ],
+        },
+        { type: "paragraph", variant: "asof", text: "게이트 수치는 2026-10-13 실측(확률 층은 3회) · 비용·지연은 2026-08-21 조건", src: "RG/README:20, 61-62" },
       ],
     },
     {
@@ -136,7 +156,7 @@ export const replyGate: Project = {
           items: [
             {
               text: "확률적인 부분(의도 해석·질의 재작성·SQL 생성·초안·L2 판정)과 결정론적인 부분(접수·조회·근거 채택·L1·루프 상한)을 노드 단위로 분리",
-              src: "RG/README:50",
+              src: "RG/README:58",
             },
             { text: "read-only text-to-SQL — sqlglot AST 검증" },
             { text: "기각 → 사유 피드백 → 재생성 → 통과 루프가 매 실행 재현", src: "RG/problem.md:170-172" },
@@ -144,7 +164,7 @@ export const replyGate: Project = {
         },
         {
           type: "numbers",
-          items: [{ value: "2,192", label: "오프라인 테스트 통과 (2026-10-13, DB 제외)", src: "cli-demos/reply-gate-pytest.txt:38" }],
+          items: [{ value: "2,268", label: "오프라인 테스트 통과 (2026-11-26, DB 통합 300건 제외)", src: "cli-demos/reply-gate-pytest.txt:39" }],
         },
         {
           type: "terminal",
@@ -159,14 +179,20 @@ export const replyGate: Project = {
         {
           type: "paragraph",
           variant: "todo",
-          text: "사이클 5 — 현재 기본값으로 풀셋 라이브 3회(90건)를 사서 승격 기준선을 재등재하고, 단계별 지연·캐시 토큰을 처음 실측했다.",
-          src: "RG/README:51, 53",
+          text: '마지막 실측은 2026-10-13. 그 조건은 승격 기준선과 조건 지문 네 칸이 달라 회귀 가드가 "대조 불가"를 냈고, 기준선 재등재는 하지 않았다.',
+          src: "RG/README:44-45",
         },
         {
           type: "paragraph",
           variant: "todo",
-          text: "이 사이클은 문제정의를 바꾸지 않았다 — 앞의 네 사이클은 매번 문제를 다시 규정했지만, 이번 실측은 1~5절의 어떤 문장도 뒤집지 않았다.",
-          src: "RG/problem.md:300-302",
+          text: "다음 측정을 위한 별도 평가 파일럿(24가족·48사례, 개발 16 · 보류 8가족)을 준비했다. 정답은 사람의 독립 검토 전이고 실제 모델 품질은 아직 재지 않았다.",
+          src: "RG/docs/evaluation-pilot.md:3-6 · RG/docs/tracking/status.md",
+        },
+        {
+          type: "paragraph",
+          variant: "todo",
+          text: "사이클 5(2026-08)는 풀셋 라이브 3회(90건)로 승격 기준선을 등재하고 단계별 지연·캐시 토큰을 처음 실측했다. 앞의 네 사이클은 매번 문제를 다시 규정했지만, 이 실측은 문제정의 1~5절의 어떤 문장도 뒤집지 않았다.",
+          src: "RG/README:806-807 · RG/problem.md:300-302",
         },
       ],
     },
