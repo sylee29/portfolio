@@ -28,8 +28,15 @@ import jfHome from "../../public/images/job-fit/01-home.png";
 import jfLogin from "../../public/images/job-fit/02-login.png";
 import jfConditions from "../../public/images/job-fit/03-conditions.png";
 import jfChat from "../../public/images/job-fit/04-chat-draft.png";
-import jfCompare from "../../public/images/job-fit/05-compare.png";
-import jfDetail from "../../public/images/job-fit/06-detail.png";
-import jfSaved from "../../public/images/job-fit/07-saved-preview.png";
+// 01-04: logged out. 05-11: logged in to the owner's account; personal details hidden in the page before capture.
+import jfHowTo1 from "../../public/images/job-fit/05-how-to-1.png";
+import jfHowTo2 from "../../public/images/job-fit/06-how-to-2.png";
+import jfHowTo3 from "../../public/images/job-fit/07-how-to-3.png";
+import jfCompare from "../../public/images/job-fit/08-compare.png";
+import jfDetail from "../../public/images/job-fit/09-detail.png";
+import jfDetailPrep from "../../public/images/job-fit/10-detail-prep.png";
+import jfBoard from "../../public/images/job-fit/11-saved-board.png";
 
-export const jobFitShots = { jfHome, jfLogin, jfConditions, jfChat, jfCompare, jfDetail, jfSaved };
+export const jobFitShots = {
+  jfHome, jfLogin, jfConditions, jfChat, jfHowTo1, jfHowTo2, jfHowTo3, jfCompare, jfDetail, jfDetailPrep, jfBoard,
+};

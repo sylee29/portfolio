@@ -6,9 +6,13 @@ const alt = {
   login: "취업핏 로그인 카드: 'Google로 계속하기' 버튼, '로그인 없이 공고 보기' 링크, 개인정보 처리방침 링크. 다른 로그인 수단이나 체험 버튼은 없음",
   conditions: "취업핏 조건 직접 고르기 4단계 중 3단계 근무 조건: 희망 근무 지역에서 서울이 선택돼 있고 중요도는 '꼭 맞아야 함', 근무 방식과 고용 형태는 '맞으면 좋음', 아래에 '서울 · 정규직'과 '추천 공고 보기' 버튼",
   chat: "취업핏 전체 공고 목록(공고 5,529개, '조건 정하기' 버튼) 옆 대화 칸: 내가 쓴 '서울에서 백엔드 개발 일 찾아요, 경력 2년이에요'를 직무 백엔드 개발·지역 서울·경력 2년으로 정리한 답, '적용을 눌러야 바뀌어요' 안내와 조건 바꾸기 제안 카드 윗부분, 희망 연봉 빠른 답 버튼 세 개, 맨 아래 '직접 쓴 글과 위쪽 공고 요약은 AI 서비스로 보내요' 문구",
-  compare: "취업핏 점수 순 공고 비교표: 희망 직무 523개 중 85점 공고 다섯 개가 직무·경력·지역·고용 형태는 맞음, 역량은 '모름 · 정보 없음'으로 표시돼 있고 위에 같은 점수일 때의 정렬 기준 설명이 있음",
-  detail: "취업핏 공고 상세: 85점과 '내 조건과 맞는 정도', '로그인하고 저장하기'와 '원문에서 지원하기' 버튼, 직무·경력·역량·지역·고용 형태별 판정과 이유가 적힌 점수 근거 표(역량은 공고에 기술 정보가 없어 절반으로 계산)",
-  saved: "취업핏 지원 현황의 로그인 전 안내: '로그인하면 지원 과정을 한곳에서 정리해요' 설명과 저장함 2개·지원함 1개·면접 1개·결과 0개로 나뉜 예시 보드, 카드는 예시 회사 A~D",
+  howTo1: "취업핏 사용 방법 안내 1/3: 비교표의 100점 칸을 강조하고 '내 조건과 얼마나 맞는지예요. 합격 가능성이 아니에요.'라고 설명하는 말풍선과 건너뛰기·다음 버튼",
+  howTo2: "취업핏 사용 방법 안내 2/3: 맞음·일부 맞음·모름·다름 범례를 강조하고 '맞는 조건은 체크만 하고, 걸리는 것만 색으로 보여요. 회색은 일부 맞음, 살구는 공고에 정보 없음, 빨강은 다름이에요.'라고 설명하는 말풍선",
+  howTo3: "취업핏 사용 방법 안내 3/3: 오른쪽 대화 칸을 가리키며 '조건은 여기에 말로 쓰면 바꿀 수 있어요. 바꾸기 전에 제안으로 먼저 보여 드려요. 공고마다 더보기에서 그 공고를 물어볼 수 있어요.'라고 설명하는 말풍선",
+  compare: "취업핏 점수 순 공고 비교표(로그인, 희망 직무 데이터 엔지니어): 희망 직무 202개 중 100점 두 개(데이터 엔지니어, 역량 5/5), 99점 두 개(Data Analytics Engineer·DBA, 경력 '일부 맞음 · 조금 부족', 역량 3/3), 94점 하나(역량 5/6)가 직무·경력·역량·지역·고용 형태 열의 판정과 함께 놓여 있고 줄마다 저장 버튼이 있음",
+  detail: "취업핏 공고 상세(로그인): 데이터 엔지니어 (DMP 개발 및 운영) 100점, 저장하기·원문에서 지원하기 버튼, 점수 근거 표에 직무 '1순위 직무와 같음', 경력 '요구 3년 이상', 역량 '5/5 · 5개 중 5개 보유', 지역·고용 형태 '꼭 맞아야 함'이 모두 맞음",
+  detailPrep: "취업핏 공고 상세 아래쪽(로그인): 요구 기술 Python·MySQL·SQL·Airflow·AWS에 보유 표시, '지원 준비하기' 버튼이 있는 지원 준비 칸('아직 저장된 지원 준비 결과가 없어요'), '이 추천이 나와 맞나요?'에 잘 맞아요·잘 안 맞아요 버튼",
+  board: "취업핏 지원 현황 보드(로그인): 저장함에 100점 데이터 엔지니어 (DMP 개발 및 운영)와 94점 [AX AgentX] 데이터 엔지니어(RAG/LLM Pipeline) 카드 두 장, 지원함·면접·결과 칸은 '아직 없어요'",
 };
 
 export const jobFit: Project = {
@@ -29,18 +33,22 @@ export const jobFit: Project = {
   ],
   chips: ["실험 설계", "순위 측정 도구", "AI 적용 범위", "React", "Firebase", "DeepSeek", "개인정보 가림"],
   media: {
-    card: { kind: "image", image: s.jfCompare, alt: alt.compare, wide: true, tag: "운영 사이트 캡처 · 로그아웃 · 2026-12-02" },
-    /* user-flow order: home → login → pick conditions → or say them in chat → comparison table → job detail → saved (logged-out preview) */
+    card: { kind: "image", image: s.jfCompare, alt: alt.compare, wide: true, tag: "운영 사이트 캡처 · 로그인 · 2026-12-02" },
+    /* user-flow order: home → login → pick conditions → or say them in chat → in-app guide → comparison table → job detail → application prep entry → board */
     gallery: [
       { kind: "image", image: s.jfHome, wide: true, cap: "첫 화면 · 예시 추천", alt: alt.home },
       { kind: "image", image: s.jfLogin, wide: true, cap: "로그인", alt: alt.login },
       { kind: "image", image: s.jfConditions, wide: true, cap: "조건 직접 고르기", alt: alt.conditions },
       { kind: "image", image: s.jfChat, wide: true, cap: "대화로 조건 제안 · 로그아웃", alt: alt.chat },
+      { kind: "image", image: s.jfHowTo1, wide: true, cap: "사용 방법 1/3 · 점수의 뜻", alt: alt.howTo1 },
+      { kind: "image", image: s.jfHowTo2, wide: true, cap: "사용 방법 2/3 · 판정 색", alt: alt.howTo2 },
+      { kind: "image", image: s.jfHowTo3, wide: true, cap: "사용 방법 3/3 · 대화로 조건 바꾸기", alt: alt.howTo3 },
       { kind: "image", image: s.jfCompare, wide: true, cap: "점수 순 비교표", alt: alt.compare },
       { kind: "image", image: s.jfDetail, wide: true, cap: "공고 상세 · 점수 근거", alt: alt.detail },
-      { kind: "image", image: s.jfSaved, wide: true, cap: "지원 현황 · 로그인 전 예시", alt: alt.saved },
+      { kind: "image", image: s.jfDetailPrep, wide: true, cap: "요구 기술 · 지원 준비", alt: alt.detailPrep },
+      { kind: "image", image: s.jfBoard, wide: true, cap: "지원 현황 보드", alt: alt.board },
     ],
-    note: "일곱 장 모두 2026-12-02 운영 사이트를 로그아웃 상태로 캡처했다(1440×900). 대화 화면은 로그아웃 상태의 대화다. 이때 답은 AI가 아니라 브라우저 안의 규칙 해석기가 만든다 — 코드는 로그인 계정이 없으면 서버를 부르기 전에 규칙 해석기로 넘긴다(web/src/chat/aiEngine.ts:133-134). 그 화면 맨 아래의 'AI 서비스로 보내요' 문구는 로그인 여부를 가리지 않고 늘 보이는 안내이고(web/src/chat/Dock.tsx:240), 이 캡처의 글은 AI 서비스로 가지 않았다. 로그인 뒤의 AI 대화는 찍지 않았다 — 로그인과 국외 이전 동의가 있어야 하고 쓴 글을 국외 AI 서비스로 보낸다. 체험 계정 화면은 없다 — 운영 사이트가 체험 선택지를 내놓지 않았다. AI 추천 이유·지원 준비·실제 지원 현황처럼 로그인 뒤에만 열리는 화면도 찍지 않았다. 비교표와 상세의 조건은 직접 고르는 화면으로 넣었고(백엔드 개발 · 1~3년 · 서울 · 정규직), 지원 현황은 로그인 전 예시 보드다.",
+    note: "모두 2026-12-02 운영 사이트 캡처다(1440×900). 처음 네 장은 로그아웃 상태, 나머지 일곱 장은 내 계정으로 로그인한 상태다. 로그인 화면은 이름·계정 정보와 내 경력 표시를 캡처 전에 화면에서 가렸고, 비교표는 희망 직무를 데이터 엔지니어로 잠시 바꿔 찍은 뒤 원래 조건으로 되돌렸다. 역량 개수와 경력 판정은 계정에 저장된 실제 기술·경력으로 계산된 값이다. 지원 현황의 두 공고는 캡처를 위해 저장했다가 지웠다. 로그아웃 대화는 AI가 아니라 브라우저 안의 규칙 해석기가 답한다 — 코드는 로그인 계정이 없으면 서버를 부르기 전에 규칙 해석기로 넘긴다(web/src/chat/aiEngine.ts:133-134). 그 화면 맨 아래의 'AI 서비스로 보내요' 문구는 로그인 여부와 관계없이 늘 보이는 안내이고(web/src/chat/Dock.tsx:240), 이 캡처의 글은 AI 서비스로 가지 않았다. AI 대화·AI 추천 이유·지원 준비 결과는 찍지 않았다 — 이 계정에서 AI 기능 이용 동의를 하지 않았고, 동의 없이는 열리지 않는다. 체험 계정 화면도 없다 — 운영 사이트가 체험 선택지를 내놓지 않았다.",
   },
   sections: [
     {
