@@ -5,7 +5,7 @@ import { guardLedger } from "./guard-ledger";
 import { jobFit } from "./job-fit";
 
 /** Card order on the home page (E4 §4). */
-export const projects: readonly Project[] = [ollabom, replyGate, guardLedger, jobFit];
+export const projects: readonly Project[] = [ollabom, jobFit, replyGate, guardLedger];
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);
