@@ -23,9 +23,13 @@ export const ollabomShots = {
 };
 export const replyGateGifs = { rgL1, rgPass, rgL2, rgEsc };
 
-import jf01 from "../../public/images/job-fit/01-welcome.png";
-import jf02 from "../../public/images/job-fit/02-chat-draft.png";
-import jf03 from "../../public/images/job-fit/03-compare.png";
-import jf04 from "../../public/images/job-fit/04-detail.png";
+// 01~07: production site, logged out, 1440x900, captured 2026-12-02. File order = gallery order.
+import jfHome from "../../public/images/job-fit/01-home.png";
+import jfLogin from "../../public/images/job-fit/02-login.png";
+import jfConditions from "../../public/images/job-fit/03-conditions.png";
+import jfChat from "../../public/images/job-fit/04-chat-draft.png";
+import jfCompare from "../../public/images/job-fit/05-compare.png";
+import jfDetail from "../../public/images/job-fit/06-detail.png";
+import jfSaved from "../../public/images/job-fit/07-saved-preview.png";
 
-export const jobFitShots = { jf01, jf02, jf03, jf04 };
+export const jobFitShots = { jfHome, jfLogin, jfConditions, jfChat, jfCompare, jfDetail, jfSaved };
