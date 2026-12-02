@@ -2,22 +2,17 @@ import type { Project } from "../types";
 import { ollabomShots as s } from "../images";
 
 const alt = {
-  ob13: "올라봄 시작 화면: 오늘은 어떤 산을 만날까요, 카카오로 시작하기와 Apple로 시작하기 버튼",
-  ob04: "올라봄 코스 탐색 탭: 산 이름·코스·지역 검색, 가까운 산 코스 카드 목록",
-  obStoreCourses:
-    "올라봄 App Store 스크린샷 '한라산 코스를 비교하세요': 한라산 제주 제주시 1947m, 정상 인증 가능 1봉, 코스 5개를 거리순으로 정렬한 목록(영실·어리목·돈내코·관음사·성판악탐방로, 각 출발·도착 지점과 편도 거리·예상 시간)",
-  obStoreDetail:
-    "올라봄 App Store 스크린샷 '거리와 예상 시간을 확인하세요': 성판악탐방로 코스 상세, 출발에서 백록담까지 지도 경로, 편도 거리 9.4km, 예상 시간 4시간 20분, 산불 조심 기간 안내, 이 코스로 가기 버튼",
-  obStoreMap:
-    "올라봄 App Store 스크린샷 '지도에서 등산로를 확인하세요': 지도 탭에서 성판악탐방로 경로를 표시하고, 하단 시트에 GPS ±7m, 편도 9.4km, 예상 4시간 20분, 등산 시작 버튼",
-  ob02: "올라봄 기록 중 화면: 북한산 지도 위에 기록 중 00:00:03, GPS ±12m, 정상 인증 촬영 버튼",
-  ob03: "올라봄 기록 일시정지 화면: 일시정지 00:00:00, 재개와 종료 버튼",
-  ob09: "올라봄 인증 저장됨 화면: 북한산 836m, 이 폰에 저장됨, 정상 사진과 기록으로 돌아가기 버튼",
-  ob07: "올라봄 인증 모아보기: 100대명산 2/100 진행 바, 지금 인증하기 버튼, 인증 사진 목록",
-  ob08: "올라봄 인증 상세: 남산(서울 중구) 262m, 사진 인증, 완료·백업 완료, 카드 만들기 버튼",
-  ob06: "올라봄 인증 대상 찾기: 전체 8봉 중 8건 가까운 순 목록, 북한산 836m 반경 100m 등",
-  ob12: "올라봄 내 기록 목록: 북한산 2026.09.06 9.8km 04:02:00 인증 2, 관악산 등 백업 완료 표시",
-  ob11: "올라봄 마이 탭: 등산 횟수 4회, 누적 거리 20.2km, 누적 상승 1252m, 100대명산 2/100",
+  welcome: "올라봄 시작 화면: 오늘은 어떤 산을 만날까요, 카카오로 시작하기와 Apple로 계속하기 버튼, 약관 링크",
+  map: "올라봄 지도 탭: 북한산 등산로 지도 위 현재 위치, 가장 가까운 인증 대상 봉우리 북한산 직선 91m, 기록 시작 버튼",
+  courses: "올라봄 코스 탐색에서 한라산을 검색한 결과: 산 1개(한라산, 제주 제주시, 코스 5개, 정상 인증)와 코스 5개(관음사·영실·어리목탐방로 등, 공식·예약제·난이도 배지와 편도 거리·예상 시간)",
+  mountainCourses: "올라봄 한라산 코스 비교: 제주 제주시 1947m, 정상 인증 가능 1봉, 코스 5개를 거리순으로 정렬한 목록(영실 5.9km·어리목 6.6km·돈내코 6.7km·관음사 8.3km·성판악 9.4km, 각 출발·도착 지점과 예상 시간, 관음사·성판악은 예약제 표시)",
+  courseDetail: "올라봄 코스 상세: 성판악탐방로, 출발에서 백록담까지 지도 경로, 공식·예약제 배지, 편도 거리 9.4km, 예상 시간 4시간 20분, 산불 조심 기간 안내, 이 코스로 가기 버튼",
+  recording: "올라봄 기록 중 화면: 북한산 지도 위에 경과 00:00:09, 거리 12m, 상승 2m, GPS ±12m, 정상 인증 촬영·일시정지·종료 버튼",
+  paused: "올라봄 기록 일시정지 화면: 일시정지 중 시간과 거리가 멈춰 있어요, 재개와 종료 버튼",
+  recordDetail: "올라봄 기록 상세: 북한산 2026.09.06, 정상 사진 위에 거리 9.840km, 시간 04:02:00, 상승 712m를 얹은 공유 카드, 사진 공유 버튼",
+  certs: "올라봄 인증 모아보기: 100대명산 2/100 진행 바, 지금 인증하기와 인증 대상 찾기 버튼, 백운대·만경대·연주대 인증 사진 목록",
+  recordList: "올라봄 내 기록 목록: 북한산 2026.09.06 9.840km 04:02:00 인증 2회, 관악산, 자유 기록",
+  me: "올라봄 마이 탭: 등산 횟수 4회, 누적 거리 20.200km, 누적 상승 1252m, 100대명산 2/100, 내 기록·인증 모아보기·저장한 코스",
 };
 
 export const ollabom: Project = {
@@ -29,13 +24,14 @@ export const ollabom: Project = {
   period: "2026.07 —",
   kind: "개인 프로젝트",
   badges: [
-    { text: "TestFlight 내부 테스트 중", tone: "accent", pulse: true },
+    { text: "App Store 출시 · 운영 중", tone: "accent", pulse: true },
     { text: "대표 작업", tone: "wine" },
   ],
-  description: "리뷰 19,602건으로 문제를 세 차례 고쳐 쓰고, 정상 인증·기록 하나로 범위를 좁혀 TestFlight 내부 테스트까지 직접 만든 등산 앱",
-  descriptionSrc: "OB/docs/0004:5-6 · OB/docs/0005:1 · OB/README:4",
+  description: "리뷰 19,602건으로 문제를 세 차례 고쳐 쓰고, 정상 인증·기록 하나로 범위를 좁혀 직접 만들고 App Store에 출시해 운영 중인 등산 앱",
+  descriptionSrc: "OB/docs/0004:5-6 · OB/docs/0005:1 · App Store 1.0.0 (2026-11-30 출시)",
   links: [
-    { kind: "off", label: "ollabom.com · 출시 후 연결", href: "https://ollabom.com" },
+    { kind: "external", label: "App Store", href: "https://apps.apple.com/kr/app/id6823413878" },
+    { kind: "external", label: "ollabom.com", href: "https://ollabom.com" },
     { kind: "note", label: "비공개 저장소 · 면접 시 코드 공유" },
   ],
   chips: ["리서치", "지표 설계", "범위 결정", "Expo", "Supabase", "PostGIS", "공공데이터 · OSM"],
@@ -44,30 +40,28 @@ export const ollabom: Project = {
     card: {
       kind: "trio",
       shots: [
-        { image: s.ob02, alt: alt.ob02 },
-        { image: s.ob09, alt: alt.ob09 },
-        { image: s.obStoreDetail, alt: alt.obStoreDetail },
+        { image: s.obRecording, alt: alt.recording },
+        { image: s.obRecordDetail, alt: alt.recordDetail },
+        { image: s.obCourseDetail, alt: alt.courseDetail },
       ],
-      backdrop: s.ob02,
+      backdrop: s.obRecording,
       tag: "iOS 앱 화면 캡처",
     },
-    /* user-flow order: login → explore → record → certify → review */
+    /* user-flow order: login → map → explore → record → review */
     gallery: [
-      { kind: "image", image: s.ob13, cap: "로그인", alt: alt.ob13 },
-      { kind: "image", image: s.ob04, cap: "코스 탐색", alt: alt.ob04 },
-      { kind: "image", image: s.obStoreCourses, cap: "산별 코스 비교", alt: alt.obStoreCourses },
-      { kind: "image", image: s.obStoreDetail, cap: "코스 상세", alt: alt.obStoreDetail },
-      { kind: "image", image: s.obStoreMap, cap: "지도 · 코스 선택", alt: alt.obStoreMap },
-      { kind: "image", image: s.ob02, cap: "기록 중", alt: alt.ob02 },
-      { kind: "image", image: s.ob03, cap: "일시정지", alt: alt.ob03 },
-      { kind: "image", image: s.ob09, cap: "정상 인증 결과", alt: alt.ob09 },
-      { kind: "image", image: s.ob07, cap: "인증 모아보기", alt: alt.ob07 },
-      { kind: "image", image: s.ob08, cap: "인증 상세", alt: alt.ob08 },
-      { kind: "image", image: s.ob06, cap: "인증 대상 봉우리", alt: alt.ob06 },
-      { kind: "image", image: s.ob12, cap: "내 기록", alt: alt.ob12 },
-      { kind: "image", image: s.ob11, cap: "마이", alt: alt.ob11 },
+      { kind: "image", image: s.obWelcome, cap: "로그인", alt: alt.welcome },
+      { kind: "image", image: s.obMap, cap: "지도 · 기록 시작", alt: alt.map },
+      { kind: "image", image: s.obCourses, cap: "코스 탐색 · 검색", alt: alt.courses },
+      { kind: "image", image: s.obMountainCourses, cap: "산별 코스 비교", alt: alt.mountainCourses },
+      { kind: "image", image: s.obCourseDetail, cap: "코스 상세", alt: alt.courseDetail },
+      { kind: "image", image: s.obRecording, cap: "기록 중", alt: alt.recording },
+      { kind: "image", image: s.obPaused, cap: "일시정지", alt: alt.paused },
+      { kind: "image", image: s.obRecordDetail, cap: "기록 상세 · 공유 카드", alt: alt.recordDetail },
+      { kind: "image", image: s.obCerts, cap: "인증 모아보기", alt: alt.certs },
+      { kind: "image", image: s.obRecordList, cap: "내 기록", alt: alt.recordList },
+      { kind: "image", image: s.obMe, cap: "마이", alt: alt.me },
     ],
-    note: "산별 코스 비교·코스 상세·지도 코스 선택 3장은 App Store 제출용 스크린샷 (2026-11-25 준비, iPhone 실기기 화면에 스토어 문구 합성) · 나머지는 iOS 시뮬레이터 개발 빌드 캡처 (2026-10-13, fixture 데이터)로 11월 화면 정비·전국 코스 확장 이전 화면",
+    note: "코스 검색·산별 코스 비교·코스 상세 3장은 실기기 캡처 (2026-12-03, TestFlight 1.0.1 빌드 16, 운영 카탈로그 데이터) · 나머지는 iOS 시뮬레이터 개발 빌드 캡처 (2026-12-02, 빌드 16과 같은 소스)로 실제 계정·실산행 기록이 아닌 예시 데이터 화면",
   },
   sections: [
     {
@@ -76,7 +70,7 @@ export const ollabom: Project = {
         {
           type: "paragraph",
           variant: "intro",
-          text: "트랭글 유료화로 갈 곳을 잃은 등산객에게 기록·정상 인증·공유를 무료로 주고, 운영자가 여는 동행 모임으로 사람을 남기는 앱.",
+          text: "트랭글 유료화로 갈 곳을 잃은 등산객에게 기록·정상 인증·공유를 무료로 주는 앱. 2026-11-30 App Store에 출시해 운영 중이고, 운영자가 여는 동행 모임으로 사람을 남길 커뮤니티 탭은 준비 중이다.",
           src: "OB/README:3, 33",
         },
         { type: "paragraph", variant: "role", text: "역할 — 문제 정의 · 조사 · 설계 · 구현 · 검증 (1인)" },
@@ -211,10 +205,11 @@ export const ollabom: Project = {
           items: [
             { text: "표면별 지표 2개 — 기록·인증·공유 카드는 7일 리텐션, 동행 탭은 성사된 모임 수.", src: "OB/README:39-40" },
             {
-              text: "앱 사용 분석(Mixpanel)은 출시 전에 전부 걷어냈다(2026-11-02) — SDK·선택 동의·서버 분석 삭제 경로까지. 잃는 것도 적었다: 7일 리텐션을 외부 분석으로 재지 않으며, 필요하면 서버 데이터(로그인·기록·인증 시각)로 집계하는 방법을 따로 정한다.",
+              text: "앱 사용 분석(Mixpanel)은 출시 전에 전부 걷어냈다(2026-11-02) — SDK·선택 동의·서버 분석 삭제 경로까지. 잃는 것도 적었다: 7일 리텐션은 무엇을 만들지 거르는 기준으로 쓰고, 출시 후 수치로 재지는 않기로 했다 — 외부 분석도, 서버 데이터(로그인·기록·인증 시각) 집계도 하지 않는다.",
               src: "OB/docs/0006:960-966",
             },
-            { text: "동행 가설은 미검증 상태로 출시하고 인스타 광고로 검증.", src: "OB/docs/0005:103" },
+            { text: "동행 가설은 계획대로 미검증 상태로 출시했다. 커뮤니티(동행) 탭은 준비 중이다.", src: "OB/docs/0005:103" },
+            { text: "광고 검증과 이용 지표는 수집 전이다(2026-12-03 기준)." },
             { text: '콜드스타트 대비 — 밀도 확보 설계를 처음부터 넣기로. 모임이 얇으면 "앱을 안 연다"가 된다.', src: "OB/docs/0003:229-233" },
           ],
         },
@@ -237,7 +232,7 @@ export const ollabom: Project = {
             { text: "expo-sqlite" },
             { text: "Supabase", sub: "Postgres + PostGIS, Auth, Storage, Edge Functions" },
             { text: "네이버 지도 SDK" },
-            { text: "EAS Build / Update · TestFlight" },
+            { text: "EAS Build / Update · TestFlight · App Store" },
           ],
         },
         {
@@ -254,6 +249,10 @@ export const ollabom: Project = {
               text: "실기기 피드백을 규칙으로 — 평지를 걷는데 상승이 24m 쌓이던 정지 드리프트를 이동 판정으로 잡고, 경과 시간을 운동·휴식으로 나누는 자동 휴식 감지를 넣었다",
               src: "OB/.dryforge/003/spec.md:7 · OB/docs/0006:680, 1031",
             },
+            {
+              text: "출시 뒤 첫 장애를 근본 수정으로 — 1.0.0에서 지인 기기의 카카오 로그인이 웹 추가 인증 단계에서 거부됐다. 원인으로 본 것은 매번 처음 보는 브라우저로 여는 웹 OAuth 구조다. 우회 대신 로그인 경로를 카카오 SDK(카카오톡 앱 간 로그인) + OIDC id_token 교환으로 바꿔 1.0.1에 담았다. 회원번호가 같아 기존 가입자는 같은 계정으로 이어진다. 실기기 카카오톡 로그인 확인은 아직이다",
+              src: "OB/docs/0006:1474-1486",
+            },
           ],
         },
         {
@@ -264,7 +263,7 @@ export const ollabom: Project = {
             { value: "63", label: "서버 migration (pgTAP 테스트 파일 38)" },
           ],
         },
-        { type: "paragraph", variant: "asof", text: "2026-11-26 기준 · 테스트 수는 실행 결과, migration은 파일 수" },
+        { type: "paragraph", variant: "asof", text: "2026-12-02 기준(1.0.1 빌드 16 소스) · 테스트 수는 실행 결과, migration은 파일 수" },
       ],
     },
     {
@@ -273,14 +272,20 @@ export const ollabom: Project = {
         {
           type: "paragraph",
           variant: "todo",
-          text: "TestFlight 내부 테스트 중 — 1.0.0 (13)을 2026-11-25에 제출해 내부 배포했다. 운영 실계정 탈퇴 종단(10-20), 실기기 설치·로그인·탈퇴·재가입(11-04, build 10), 위치기반서비스사업 신고 수리(11-09)까지 확인했다.",
-          src: "OB/HANDOFF.md(로컬, 2026-11-25) · OB/docs/0007:27, 169 · OB/README:114",
+          text: "App Store 출시 · 운영 중 — 1.0.0 (15)가 2026-11-30부터 한국 App Store에서 무료로 제공되고 있다. 심사 전 점검에서 걸릴 만한 두 가지를 먼저 고쳤다: 위치 권한 사전 안내의 '나중에' 버튼을 없애 시스템 권한 창으로 바로 이어지게 했고, 아직 없는 기능을 예고하던 '동행 모임 준비 중' 문구를 앱에서 뺐다. 그 전에 운영 실계정 탈퇴 종단(10-20), 실기기 설치·로그인·탈퇴·재가입(11-04, build 10), 위치기반서비스사업 신고 수리(11-09)를 확인했다.",
+          src: "App Store Connect 조회(2026-12-02) · OB/docs/0006:1459-1472 · OB/docs/0007:27, 169",
         },
         {
           type: "paragraph",
           variant: "todo",
-          text: "아직인 것 — 실기기 30분 화면 잠금 기록, 4시간 실산행 검증, build 13 실기 설치·운영 로그인 확인, App Store 심사 제출. 동행 모임은 다음 회차이고, 출시 후 첫 지표는 7일 리텐션과 성사된 모임 수다.",
-          src: "OB/docs/0007:23-24, 176 · OB/README:54",
+          text: "지금 — 카카오 로그인을 SDK 방식으로 바꾼 1.0.1 (16)을 2026-12-02에 TestFlight 내부 테스트로 올리고 App Store 심사에 넣었다(심사 대기).",
+          src: "App Store Connect 조회(2026-12-02) · OB/docs/0006:1474",
+        },
+        {
+          type: "paragraph",
+          variant: "todo",
+          text: "아직인 것 — 실기기 30분 화면 잠금 기록, 4시간 실산행 검증, 1.0.1 실기기 카카오톡 로그인 확인. 커뮤니티(동행) 탭은 준비 중이고, 만들 때 신고·차단을 함께 넣는다. 광고 검증과 이용 지표는 수집 전이다.",
+          src: "OB/docs/0007:23-24 · OB/docs/0006:1470, 1485 · OB/README:54",
         },
       ],
     },
