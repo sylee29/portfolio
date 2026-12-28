@@ -1,4 +1,10 @@
 import type { Project } from "../types";
+import { secondBrainShots as s } from "../images";
+
+const alt = {
+  graph: "Second Brain 그래프 화면: 왼쪽에 주장 6,182개와 점 6,401개라는 집계, 검색 상자, 색 기준과 배치 버튼, 유형별 개수. 오른쪽에 수천 개의 점이 한국 경제, 미국 경제, 금리·통화정책, 반도체·AI, 조선·해운 같은 주제 묶음 이름표 주위에 퍼져 있고, 위쪽에 질문 상자가 있음",
+  answer: "Second Brain 그래프 위에 열린 답변 창: '나라빚이 가장 많은 나라는 어디야?'라는 질문에 일본의 GDP 대비 정부 총부채비율 255.2%를 [1][2][3] 번호와 함께 답하고, 아래에 번호별 근거 주장 세 개와 글 날짜, 검색에 함께 쓴 낱말이 나열됨",
+};
 
 const SITE = "https://seungyoonssecondbrain.vercel.app";
 const ABOUT = "Second Brain · 만든 과정";
@@ -22,15 +28,10 @@ export const secondBrain: Project = {
   ],
   chips: ["측정 설계", "검색", "자료 검증", "Next.js", "Gemini API"],
   media: {
-    card: {
-      kind: "terminal",
-      ariaLabel: "검색 측정 명령 출력",
-      title: "npm run eval",
-      command: "$ npm run eval",
-      file: "second-brain-eval.txt",
-      tag: "측정 출력 · 2026-12-28",
-    },
+    card: { kind: "image", image: s.sbGraph, alt: alt.graph, wide: true, tag: "운영 사이트 캡처 · 2026-12-28" },
     gallery: [
+      { kind: "image", image: s.sbGraph, wide: true, cap: "전체 그래프 · 주장 6,182개", alt: alt.graph },
+      { kind: "image", image: s.sbAnswer, wide: true, cap: "근거 번호를 붙인 답 · ‘나라빚’으로 물어도 ‘국가부채’ 주장을 찾는다", alt: alt.answer },
       {
         kind: "terminal",
         file: "second-brain-eval.txt",

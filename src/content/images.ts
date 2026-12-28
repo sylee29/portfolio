@@ -40,3 +40,9 @@ import jfBoard from "../../public/images/job-fit/11-saved-board.png";
 export const jobFitShots = {
   jfHome, jfLogin, jfConditions, jfChat, jfHowTo1, jfHowTo2, jfHowTo3, jfCompare, jfDetail, jfDetailPrep, jfBoard,
 };
+
+// Production site, 1440x900, captured 2026-12-28.
+import sbGraph from "../../public/images/second-brain/01-graph.png";
+import sbAnswer from "../../public/images/second-brain/02-answer.png";
+
+export const secondBrainShots = { sbGraph, sbAnswer };
