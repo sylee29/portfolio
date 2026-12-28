@@ -27,14 +27,14 @@ export const ollabom: Project = {
     { text: "App Store 출시 · 운영 중", tone: "accent", pulse: true },
     { text: "대표 작업", tone: "wine" },
   ],
-  description: "리뷰 19,602건으로 문제를 세 차례 고쳐 쓰고, 정상 인증·기록 하나로 범위를 좁혀 직접 만들고 App Store에 출시해 운영 중인 등산 앱",
+  description: "등산 앱 리뷰 19,602건을 분석해 산행 기록과 정상 인증에 집중한 무료 iOS 앱. 혼자 기획·개발해 출시하고 운영 중입니다.",
   descriptionSrc: "OB/docs/0004:5-6 · OB/docs/0005:1 · App Store 1.0.0 (2026-11-30 출시)",
   links: [
     { kind: "external", label: "App Store", href: "https://apps.apple.com/kr/app/id6823413878" },
     { kind: "external", label: "ollabom.com", href: "https://ollabom.com" },
     { kind: "note", label: "비공개 저장소 · 면접 시 코드 공유" },
   ],
-  chips: ["리서치", "지표 설계", "범위 결정", "Expo", "Supabase", "PostGIS", "공공데이터 · OSM"],
+  chips: ["리서치", "지표 설계", "범위 결정", "Expo", "Supabase", "PostGIS", "공공데이터 검증"],
   featured: true,
   media: {
     card: {
@@ -70,10 +70,10 @@ export const ollabom: Project = {
         {
           type: "paragraph",
           variant: "intro",
-          text: "트랭글 유료화로 갈 곳을 잃은 등산객에게 기록·정상 인증·공유를 무료로 주는 앱. 2026-11-30 App Store에 출시해 운영 중이고, 운영자가 여는 동행 모임으로 사람을 남길 커뮤니티 탭은 준비 중이다.",
-          src: "OB/README:3, 33",
+          text: "산행 경로를 기록하고 정상에서 찍은 사진에 거리·시간·누적 상승을 담아 공유하는 무료 등산 앱이다. 출시 후에는 코스를 찾은 사람이 실제로 어디서 출발해 어디까지 갈 수 있는지 판단하도록 코스 안내를 다시 설계했다.",
+          src: "OB/README:3, 33 · OB/data/verified-courses/README.md:3-13",
         },
-        { type: "paragraph", variant: "role", text: "역할 — 문제 정의 · 조사 · 설계 · 구현 · 검증 (1인)" },
+        { type: "paragraph", variant: "role", text: "역할 — 문제 정의 · 조사 · 설계 · 구현 · 검증 · 출시 · 운영 (1인)" },
       ],
     },
     {
@@ -242,15 +242,15 @@ export const ollabom: Project = {
             { text: "반경 판정을 클라이언트 haversine + 서버 PostGIS `ST_DWithin`으로 이중 검사, 앱 카메라 즉석 촬영만 허용" },
             { text: "산행 규칙을 RN 의존 없는 순수 TS 패키지(`packages/hike-rules`)로 분리해 Node에서 테스트" },
             {
-              text: "전국 카탈로그 — 산 8,751 · 코스 13,513(탐색 노출 산 8,695 · 코스 13,083). 선형은 OSM으로 만들고 이름·구간·거리는 공공데이터의 사실 정보만 쓴다. 이용 조건이 확인되지 않은 좌표선은 저장소·배포물에 넣지 않는다",
-              src: "OB/data/README.md:238 · OB/docs/0006:1389",
+              text: "코스 데이터를 교체해도 이전 산행에서 선택한 경로를 다시 볼 수 있게 기존 기록용 데이터를 보존했다. 새 산행에는 공공기관 원본의 좌표 순서와 진행 방향을 그대로 쓴다.",
+              src: "OB/data/verified-courses/README.md:15-16 · OB/docs/operations/public-course-review-2026-12-14.md:92",
             },
             {
               text: "실기기 피드백을 규칙으로 — 평지를 걷는데 상승이 24m 쌓이던 정지 드리프트를 이동 판정으로 잡고, 경과 시간을 운동·휴식으로 나누는 자동 휴식 감지를 넣었다",
               src: "OB/.dryforge/003/spec.md:7 · OB/docs/0006:680, 1031",
             },
             {
-              text: "출시 뒤 첫 장애를 근본 수정으로 — 1.0.0에서 지인 기기의 카카오 로그인이 웹 추가 인증 단계에서 거부됐다. 원인으로 본 것은 매번 처음 보는 브라우저로 여는 웹 OAuth 구조다. 우회 대신 로그인 경로를 카카오 SDK(카카오톡 앱 간 로그인) + OIDC id_token 교환으로 바꿔 1.0.1에 담았다. 회원번호가 같아 기존 가입자는 같은 계정으로 이어진다. 실기기 카카오톡 로그인 확인은 아직이다",
+              text: "카카오 로그인 개선 — 출시 직후 한 기기에서 웹 추가 인증이 거부됐다. 매번 새 브라우저로 인식되는 상황을 원인으로 추정하고, 카카오톡 앱에서 인증한 뒤 OIDC 토큰을 교환하도록 변경했다. 기존 회원번호를 유지해 같은 계정으로 이어지도록 했다.",
               src: "OB/docs/0006:1474-1486",
             },
           ],
@@ -258,34 +258,56 @@ export const ollabom: Project = {
         {
           type: "numbers",
           items: [
-            { value: "176", label: "산행 규칙 테스트" },
-            { value: "147", label: "기록 엔진 테스트" },
-            { value: "63", label: "서버 migration (pgTAP 테스트 파일 38)" },
+            { value: "177", label: "산행 규칙 테스트" },
+            { value: "156", label: "기록·SQLite 테스트" },
+            { value: "508", label: "데이터·경로 재생 테스트" },
           ],
         },
-        { type: "paragraph", variant: "asof", text: "2026-12-02 기준(1.0.1 빌드 16 소스) · 테스트 수는 실행 결과, migration은 파일 수" },
+        { type: "paragraph", variant: "asof", text: "2026-12-14 개발본에서 통과한 테스트 중 세 분야를 발췌했다.", src: "OB/docs/operations/public-course-review-2026-12-14.md:87-90" },
       ],
     },
     {
       label: "현재 상태와 다음",
       blocks: [
+        { type: "subLabel", text: "개발 중 — 코스 탐색과 산행 시작을 나눈 이유" },
         {
           type: "paragraph",
-          variant: "todo",
-          text: "App Store 출시 · 운영 중 — 1.0.0 (15)가 2026-11-30부터 한국 App Store에서 무료로 제공되고 있다. 심사 전 점검에서 걸릴 만한 두 가지를 먼저 고쳤다: 위치 권한 사전 안내의 '나중에' 버튼을 없애 시스템 권한 창으로 바로 이어지게 했고, 아직 없는 기능을 예고하던 '동행 모임 준비 중' 문구를 앱에서 뺐다. 그 전에 운영 실계정 탈퇴 종단(10-20), 실기기 설치·로그인·탈퇴·재가입(11-04, build 10), 위치기반서비스사업 신고 수리(11-09)를 확인했다.",
-          src: "App Store Connect 조회(2026-12-02) · OB/docs/0006:1459-1472 · OB/docs/0007:27, 169",
+          variant: "intro",
+          text: "지도에서 두 길이 대부분 겹쳐도 출발점과 도착점은 다를 수 있다. 실제로 두 경로는 각각 전체 길이의 70% 이상이 서로 35m 이내에 있었지만 양 끝은 각각 약 2.3km, 1km 떨어져 있었다. 그중 하나는 정상에서 내려오는 길이었다. 두 길을 따로 표시하고 하산 경로는 조회만 허용했다.",
+          src: "OB/docs/operations/public-course-review-2026-12-14.md:39-40",
+        },
+        {
+          type: "paragraph",
+          text: "기존 추천 코스 117개에 더할 공공기관 원본 후보 190건을 검토했다. 출발·도착 지점과 진행 방향, 통제 공지, 자료 이용 조건을 대조해 42개는 산행용으로, 84개는 조회용으로 추가했다. 63개는 보류하고 중복 1개는 제외했다.",
+          src: "OB/docs/operations/public-course-review-2026-12-14.md:26-35",
+        },
+        {
+          type: "table",
+          head: ["개발본에서 가능한 일", "이전", "확대 후"],
+          widths: ["50%", "25%", "25%"],
+          rows: [
+            ["지도에서 코스 찾기", "117개", "243개"],
+            ["코스를 따라 산행 시작", "117개", "159개"],
+            ["100대명산 중 산행을 시작할 수 있는 산", "38곳", "54곳"],
+          ],
+        },
+        {
+          type: "paragraph",
+          text: "조회 전용 코스도 지도를 보고 저장할 수 있다. 상세 화면에 무엇을 더 확인해야 하는지 표시하고, 산행 시작과 완주 판정은 제공하지 않는다.",
+          src: "OB/data/verified-courses/README.md:3-13",
+        },
+        { type: "paragraph", variant: "asof", text: "2026-12-14 기준 미배포 개발본. 공개 자료를 대조하고 iOS 시뮬레이터에서 모의 위치로 동작을 확인했다. 현장 답사와 실제 GPS 검증은 남아 있다.", src: "OB/docs/operations/public-course-review-2026-12-14.md:93-102" },
+        { type: "subLabel", text: "출시와 운영" },
+        {
+          type: "paragraph",
+          text: "2026년 11월 30일 한국 App Store에 1.0.0을 무료로 출시했다. 12월 3일에는 카카오톡 앱으로 로그인할 수 있는 1.0.1을 배포했다.",
+          src: "Apple iTunes Lookup KR · 6823413878 · 2026-12-02T20:14:59Z · OB/docs/0006:1474-1486",
         },
         {
           type: "paragraph",
           variant: "todo",
-          text: "지금 — 카카오 로그인을 SDK 방식으로 바꾼 1.0.1 (16)을 2026-12-02에 TestFlight 내부 테스트로 올리고 App Store 심사에 넣었다(심사 대기).",
-          src: "App Store Connect 조회(2026-12-02) · OB/docs/0006:1474",
-        },
-        {
-          type: "paragraph",
-          variant: "todo",
-          text: "아직인 것 — 실기기 30분 화면 잠금 기록, 4시간 실산행 검증, 1.0.1 실기기 카카오톡 로그인 확인. 커뮤니티(동행) 탭은 준비 중이고, 만들 때 신고·차단을 함께 넣는다. 광고 검증과 이용 지표는 수집 전이다.",
-          src: "OB/docs/0007:23-24 · OB/docs/0006:1470, 1485 · OB/README:54",
+          text: "다음 검증 과제는 화면을 잠근 실기기에서 30분 동안 기록이 이어지는지, 4시간 산행에서 실제로 걸은 길과 기록이 일치하는지 확인하는 것이다.",
+          src: "OB/docs/0007:23-24",
         },
       ],
     },

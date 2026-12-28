@@ -53,7 +53,7 @@ export const about = {
     ],
   },
   timeline: [
-    { when: "2026.07 —", what: "올라봄 iOS 앱", small: "문제 정의·조사·설계·구현·검증 (1인)" },
+    { when: "2026.07 —", what: "올라봄 iOS 앱", small: "문제 정의·조사·설계·구현·검증·출시·운영 (1인)" },
     { when: "2025.12 — 2026.04", what: "데브코스 데이터 분석 부트캠프 수료", small: "Python · SQL · Tableau · 기초 ML" },
     {
       when: "2025.05 — 2025.07",
