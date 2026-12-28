@@ -18,7 +18,7 @@ export const secondBrain: Project = {
   links: [
     { kind: "external", label: "사이트", href: SITE },
     { kind: "external", label: "만든 과정", href: `${SITE}/about` },
-    { kind: "external", label: "전체 그래프 둘러보기", href: `${SITE}/private` },
+    { kind: "external", label: "전체 그래프 둘러보기", href: `${SITE}/graph` },
   ],
   chips: ["측정 설계", "검색", "자료 검증", "Next.js", "Gemini API"],
   media: {
@@ -204,7 +204,7 @@ export const secondBrain: Project = {
         {
           type: "numbers",
           items: [
-            { value: "6,181", label: "살아 있는 주장 (2026-12-28)" },
+            { value: "6,182", label: "살아 있는 주장 (2026-12-28)" },
             { value: "24", label: "주제 묶음" },
             { value: "30", label: "답변과 검색 테스트 통과" },
           ],
@@ -220,7 +220,7 @@ export const secondBrain: Project = {
           items: [
             { text: "뽑기도 대조도 AI가 했다. 사람이 표본을 읽어 확인한 적이 없다.", src: ABOUT },
             { text: "7월에 뽑은 주장은 틀린 곳만 고쳤다. 고친 1,183개는 고친 에이전트 말고는 다시 읽지 않았다.", src: ABOUT },
-            { text: "내 생각을 담은 주장은 2개뿐이다. 남의 글을 정리하는 데서 내 메모를 쌓는 쪽으로 옮기는 것이 다음이다.", src: ABOUT },
+            { text: "내 생각을 담은 주장은 6개뿐이다. 남의 글을 정리하는 데서 내 메모를 쌓는 쪽으로 옮기는 것이 다음이다.", src: ABOUT },
           ],
         },
       ],

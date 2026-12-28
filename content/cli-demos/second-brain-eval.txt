@@ -1,4 +1,4 @@
-eval: 6181 claims, 18645 passages; the bot gets 60 claims + 5 passages
+eval: 6182 claims, 18645 passages; the bot gets 60 claims + 5 passages
   바꿔 말하기       reached the bot 38/40   1st 20  top 3 29  top 10 36   question alone 33
   핵심어          reached the bot 40/40   1st 21  top 3 29  top 10 35   question alone 40
   새 질문         reached the bot 67/67   1st 45  top 3 57  top 10 67   question alone 67
