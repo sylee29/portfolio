@@ -1,0 +1,1 @@
+cmd: npm run eval | cwd: second-brain/web | exit: 0 | 2026-12-28

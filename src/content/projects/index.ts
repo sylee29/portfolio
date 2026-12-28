@@ -3,9 +3,10 @@ import { ollabom } from "./ollabom";
 import { replyGate } from "./reply-gate";
 import { guardLedger } from "./guard-ledger";
 import { jobFit } from "./job-fit";
+import { secondBrain } from "./second-brain";
 
 /** Card order on the home page (E4 §4). */
-export const projects: readonly Project[] = [ollabom, jobFit, replyGate, guardLedger];
+export const projects: readonly Project[] = [ollabom, jobFit, replyGate, guardLedger, secondBrain];
 
 export function getProject(slug: string): Project | undefined {
   return projects.find((p) => p.slug === slug);

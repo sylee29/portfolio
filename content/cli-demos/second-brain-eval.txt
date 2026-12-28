@@ -1,0 +1,9 @@
+eval: 6181 claims, 18645 passages; the bot gets 60 claims + 5 passages
+  바꿔 말하기       reached the bot 38/40   1st 20  top 3 29  top 10 36   question alone 33
+  핵심어          reached the bot 40/40   1st 21  top 3 29  top 10 35   question alone 40
+  새 질문         reached the bot 67/67   1st 45  top 3 57  top 10 67   question alone 67
+  원문에만         reached the bot 11/11   (answer only in a post)   question alone 9
+  글자+숫자        reached the bot 8/8   1st 7  top 3 7  top 10 8   question alone 8
+  최근 값         reached the bot 3/3   1st 1  top 3 1  top 10 3   question alone 3
+  answer is a claim: 152 questions, reached 151, question alone 146
+  not reached: F28 F38
