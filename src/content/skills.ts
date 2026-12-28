@@ -13,11 +13,11 @@ export const skills: { title: string; tiles: Tile[] }[] = [
   {
     title: "직접 구현",
     tiles: [
-      { mark: "TS", markClass: "m-ts", name: "TypeScript", sub: "올라봄" },
+      { mark: "TS", markClass: "m-ts", name: "TypeScript", sub: "올라봄 · Second Brain" },
       { mark: "RN", markClass: "m-rn", name: "Expo / React Native", sub: "올라봄" },
-      { mark: "Py", markClass: "m-py", name: "Python", sub: "reply-gate · guard-ledger" },
+      { mark: "Py", markClass: "m-py", name: "Python", sub: "reply-gate · guard-ledger · Second Brain" },
       { mark: "SB", markClass: "m-sb", name: "Supabase · Postgres/PostGIS", sub: "올라봄" },
-      { mark: "AI", markClass: "m-llm", name: "LLM 평가·RAG", sub: "reply-gate · guard-ledger" },
+      { mark: "AI", markClass: "m-llm", name: "LLM 평가·RAG", sub: "reply-gate · guard-ledger · Second Brain" },
     ],
   },
 ];
