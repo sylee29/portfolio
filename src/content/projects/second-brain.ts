@@ -2,8 +2,6 @@ import type { Project } from "../types";
 
 const SITE = "https://seungyoonssecondbrain.vercel.app";
 const ABOUT = "Second Brain · 만든 과정";
-// 방문자 링크의 열쇠는 저장소에 두지 않고 배포 환경 변수에서 읽는다. 없으면 링크 대신 안내 문구가 나온다.
-const VIEW_KEY = process.env.NEXT_PUBLIC_SB_VIEW_KEY;
 
 export const secondBrain: Project = {
   slug: "second-brain",
@@ -20,9 +18,7 @@ export const secondBrain: Project = {
   links: [
     { kind: "external", label: "사이트", href: SITE },
     { kind: "external", label: "만든 과정", href: `${SITE}/about` },
-    VIEW_KEY
-      ? { kind: "external", label: "전체 그래프 둘러보기", href: `${SITE}/view/${VIEW_KEY}` }
-      : { kind: "note", label: "전체 그래프 · 면접 시 링크 공유" },
+    { kind: "external", label: "전체 그래프 둘러보기", href: `${SITE}/private` },
   ],
   chips: ["측정 설계", "검색", "자료 검증", "Next.js", "Gemini API"],
   media: {
@@ -60,7 +56,7 @@ export const secondBrain: Project = {
           items: [
             { text: "저장 단위는 문서가 아니라 주장 하나다. 글에서 사실 하나를 한 문장으로 뽑아 파일 하나에 담고, 어느 글의 몇 번째 줄에서 나왔는지 남긴다." },
             { text: "봇은 질문에 맞는 주장 60개와 원문 단락 5개를 찾아 Gemini에 넘긴다. 답에 붙은 번호가 실제 목록에 있는지 코드로 확인하고, 유효한 번호가 하나도 없으면 답을 버리고 거절한다." },
-            { text: "자료는 다른 사람이 쓴 글이라 공개하지 않는다. 공개 사이트에는 이 프로젝트에 관한 주장 5개만 있고, 전체는 위의 둘러보기 링크로만 볼 수 있다." },
+            { text: "자료는 다른 사람이 쓴 블로그 글이고, 주장마다 원문 주소를 붙였다. 전체 그래프는 위의 둘러보기 링크에서 비밀번호 없이 볼 수 있다." },
           ],
         },
         { type: "paragraph", variant: "role", text: "역할 — 문제 정의 · 설계 · 구현 · 측정 (1인. 추출, 대조, 리뷰는 AI 에이전트에 나눠 맡김)" },
@@ -144,13 +140,12 @@ export const secondBrain: Project = {
               { text: "근거 줄 번호로 뽑는 도구와, 뽑지 않은 에이전트가 다시 읽는 단계" },
               { text: "숫자 검사 — 주장에 나온 숫자가 인용한 줄이나 글 날짜에 없으면 거절한다" },
               { text: "검색 시험 169문항과 빌드 관문 — 찾던 질문을 못 찾게 되면 빌드가 멈춘다" },
-              { text: "공개 주장에 블로그 글이 출처로 붙지 못하게 막는 검사 — 도구, 자료 검사, 공개 파일 생성 세 군데" },
+              { text: "프로젝트에 관한 주장에 블로그 글이 출처로 섞이지 못하게 막는 검사 — 도구, 자료 검사, 공개 파일 생성 세 군데" },
             ],
           },
           notMade: {
             items: [
               { text: "벡터 검색 — 글자 겹침 검색으로 169문항 가운데 167문항이 닿아서 미뤘다" },
-              { text: "블로그 원문과 뽑은 주장의 공개 — 다른 사람의 글이라 비공개로 두고 링크로만 보여 준다" },
               { text: "사람이 표본을 읽는 검수 — 하지 못했다. 그래서 ‘틀린 것 몇 개’는 오류율이 아니라 AI가 찾아낸 개수라고 적어 둔다" },
             ],
           },
@@ -203,7 +198,7 @@ export const secondBrain: Project = {
             { text: "검색 — 글자 두 개 단위로 순위를 매기고, 주장과 원문 단락을 따로 찾는다. 연도나 ‘지금’이 든 질문은 순위를 조정한다" },
             { text: "답변 검사 — 답의 인용 번호를 목록과 대조하고, 없는 번호가 붙은 문장은 지운다" },
             { text: "3D 그래프 — 주장 6천여 개를 주제 묶음 24개로 나눠 보여 준다" },
-            { text: "방문자 링크 — 비밀번호 없이 둘러보는 별도 출입증. 값을 바꾸면 한꺼번에 끊긴다" },
+            { text: "잠금 스위치 — 전체 그래프를 설정 하나로 누구에게나 열거나 비밀번호 뒤로 잠근다" },
           ],
         },
         {
