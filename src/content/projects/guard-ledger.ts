@@ -80,7 +80,7 @@ export const guardLedger: Project = {
             },
           ],
         },
-        { type: "paragraph", variant: "role", text: "역할 — 문제 정의 · 조사 · 설계 · 구현 · 검증 (1인)" },
+        { type: "paragraph", variant: "role", text: "역할 — 문제 정의 · 조사 · 설계 · 검증 (1인. 코드는 AI 코딩 에이전트가 썼음)" },
       ],
     },
     {
@@ -156,7 +156,7 @@ export const guardLedger: Project = {
       ],
     },
     {
-      label: "직접 구현",
+      label: "구현",
       blocks: [
         {
           type: "chips",

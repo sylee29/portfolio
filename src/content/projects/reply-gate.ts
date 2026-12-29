@@ -32,7 +32,7 @@ export const replyGate: Project = {
           variant: "intro",
           text: "근거 없는 CS 답변을 스스로 기각하는 이커머스 답변 에이전트. 초안을 잘 쓰는 것이 아니라 틀린 초안을 걸러내는 것이 존재 이유.",
         },
-        { type: "paragraph", variant: "role", text: "역할 — 문제 정의 · 조사 · 설계 · 구현 · 검증 (1인)" },
+        { type: "paragraph", variant: "role", text: "역할 — 문제 정의 · 조사 · 설계 · 검증 (1인. 코드는 AI 코딩 에이전트가 썼음)" },
       ],
     },
     {
@@ -145,7 +145,7 @@ export const replyGate: Project = {
       ],
     },
     {
-      label: "직접 구현",
+      label: "구현",
       blocks: [
         {
           type: "chips",

@@ -1,0 +1,1 @@
+cmd: python3 -B -m unittest discover -p "test_*.py" | cwd: 취업/자동화 | exit: 0 | 2026-12-29

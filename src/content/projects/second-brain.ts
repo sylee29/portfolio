@@ -20,7 +20,7 @@ export const secondBrain: Project = {
   badges: [],
   cardBadges: [],
   description:
-    "경제 블로그 글을 한 문장짜리 주장 6천여 개로 바꾸고, 근거를 번호로 인용해 답하는 봇을 만들었다 — 12월에 자료와 검색을 직접 재서, 틀린 주장 1,183개와 못 찾던 질문을 고쳤다",
+    "경제 블로그 글을 한 문장짜리 주장 6천여 개로 바꾸고, 근거를 번호로 인용해 답하는 봇을 만들었다 — 12월에 AI 에이전트에게 자료와 검색을 재게 해서, 틀린 주장 1,183개와 못 찾던 질문을 고쳤다",
   links: [
     { kind: "external", label: "사이트", href: SITE },
     { kind: "external", label: "만든 과정", href: `${SITE}/about` },
@@ -49,7 +49,7 @@ export const secondBrain: Project = {
         {
           type: "paragraph",
           variant: "intro",
-          text: "경제 블로그 글을 한 문장짜리 주장 6천여 개로 바꾸고, 근거를 번호로 인용해 답하는 봇을 만들었다 — 12월에 자료와 검색을 직접 재서, 틀린 주장 1,183개와 못 찾던 질문을 고쳤다.",
+          text: "경제 블로그 글을 한 문장짜리 주장 6천여 개로 바꾸고, 근거를 번호로 인용해 답하는 봇을 만들었다 — 12월에 AI 에이전트에게 자료와 검색을 재게 해서, 틀린 주장 1,183개와 못 찾던 질문을 고쳤다.",
         },
         { type: "subLabel", text: "무엇인가 — 글을 통째로 넣지 않고 주장 하나씩 저장하는 개인 지식 그래프" },
         {
@@ -60,7 +60,7 @@ export const secondBrain: Project = {
             { text: "자료는 다른 사람이 쓴 블로그 글이고, 주장마다 원문 주소를 붙였다. 전체 그래프는 위의 둘러보기 링크에서 비밀번호 없이 볼 수 있다." },
           ],
         },
-        { type: "paragraph", variant: "role", text: "역할 — 문제 정의 · 설계 · 구현 · 측정 (1인. 추출, 대조, 리뷰는 AI 에이전트에 나눠 맡김)" },
+        { type: "paragraph", variant: "role", text: "역할 — 문제 정의 · 설계 · 결과 판단 (1인. 코드 작성과 추출, 대조, 측정, 리뷰는 AI 에이전트에 나눠 맡김)" },
       ],
     },
     {
@@ -178,7 +178,7 @@ export const secondBrain: Project = {
       ],
     },
     {
-      label: "직접 구현",
+      label: "구현",
       blocks: [
         {
           type: "chips",

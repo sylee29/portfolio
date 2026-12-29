@@ -11,12 +11,6 @@ export function Contact() {
           <a className="btn btn-accent" href={c.email.href}>
             {c.email.label}
           </a>
-          <a className="btn btn-line" href={c.linkedin.href} target="_blank" rel="noopener">
-            {c.linkedin.label}
-          </a>
-          <a className="btn btn-line" href={c.github.href} target="_blank" rel="noopener">
-            {c.github.label}
-          </a>
         </div>
       </div>
     </section>

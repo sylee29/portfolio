@@ -46,3 +46,9 @@ import sbGraph from "../../public/images/second-brain/01-graph.png";
 import sbAnswer from "../../public/images/second-brain/02-answer.png";
 
 export const secondBrainShots = { sbGraph, sbAnswer };
+
+// Local review page of the 2026-12-28 run, 1440x900. Companies, postings and body text were masked before capture.
+import jaReview from "../../public/images/job-automation/01-review.png";
+import jaSearchLog from "../../public/images/job-automation/02-search-log.png";
+
+export const jobAutomationShots = { jaReview, jaSearchLog };
